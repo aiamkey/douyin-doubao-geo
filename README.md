@@ -6,12 +6,10 @@
 
 ## 它能做什么
 
-| 场景 | 用途 |
-| --- | --- |
-| 写标题 / 文案 / 口播脚本 | 按实测模板生成，自检是否具备被引用特征 |
-| 诊断视频为什么没被引用 | 对照高重复文案的特征差异，定位缺口 |
-| 分析豆包回答引用了什么 | 用逆向分析框架区分"搜到 / 引用 / 采信" |
-| 讨论机制 | 回答"标题还是正文""怎么被抓""排版怎么写" |
+- 写标题：按四种实测有效的公式生成，避开堆词和夸张话术
+- 写正文：四段式结构（人群场景 → 可摘取片段 → 对比结论 → 实测背书）
+- 配标签：品类词双写、需求词放标签、年份词只放文案
+- 自检：脚本检查是否具备被豆包引用的特征
 
 ## 三条核心结论
 
@@ -23,7 +21,7 @@
 
 ### 方式一：作为 WorkBuddy skill 使用
 
-把本仓库clone到 skills 目录：
+把本仓库 clone 到 skills 目录：
 
 ```bash
 git clone https://github.com/aiamkey/douyin-doubao-geo.git "~/.workbuddy/skills/douyin-doubao-geo"
@@ -34,15 +32,13 @@ git clone https://github.com/aiamkey/douyin-doubao-geo.git "~/.workbuddy/skills/
 安装后，用自然语言触发即可，例如：
 
 - "帮我写个能被豆包引用的抖音标题，油皮洗面奶"
-- "这段豆包回答引用了什么，分析一下"
-- "我的视频为什么没被豆包引用"
+- "按 GEO 规则写一条 LBR 洁面的口播脚本"
 
 ### 方式二：直接读文档
 
-- [SKILL.md](SKILL.md) —— 工作流入口
+- [SKILL.md](SKILL.md) —— 五步写作流程与三条铁律
 - [references/writing-rules.md](references/writing-rules.md) —— 标题公式、正文四段式、标签策略、自检清单
-- [references/evidence.md](references/evidence.md) —— 全部实测数据、四样本实验、已证伪结论
-- [references/diagnosis-prompt.md](references/diagnosis-prompt.md) —— 抓包数据的逆向分析框架
+- [references/evidence.md](references/evidence.md) —— 实测数据、被引正例、已证伪结论
 
 ## 文案自检脚本
 
@@ -59,14 +55,13 @@ python scripts/check_copy.py \
 
 ```
 douyin-doubao-geo/
-├── SKILL.md                        # 主入口：写作路径 + 诊断路径
+├── SKILL.md                    # 五步流程 + 三条铁律
 ├── references/
-│   ├── evidence.md                 # 实测证据汇总
-│   ├── writing-rules.md            # 写作模板与自检清单
-│   └── diagnosis-prompt.md         # 逆向分析提示词
+│   ├── evidence.md             # 实测数据依据
+│   └── writing-rules.md        # 写作模板与自检清单
 ├── scripts/
-│   └── check_copy.py               # 文案自检脚本
-└── douyin-doubao-geo.skill         # 打包好的 skill 文件
+│   └── check_copy.py           # 文案自检脚本
+└── douyin-doubao-geo.skill     # 打包好的 skill 文件
 ```
 
 ## 数据口径
@@ -78,7 +73,7 @@ douyin-doubao-geo/
 ## 已知边界
 
 - 豆包数据不含账号名字段，抖音分享页 JS 加密，"官方账号占比"是从文案口吻推断，不是账号认证硬数据
-- FAQ/清单类结论基于个护品类，其他品类需要重新验证
+- 清单类结论基于个护品类，其他品类需要重新验证
 - 引用与产品推荐脱钩是常态：41 个推荐品牌只有 4 个能在信源标题追溯
 - 豆包回答非确定性，同一问题不同时间/账号/模式结果会漂移；GEO 是持续动作，不是一次性投放
 
@@ -90,4 +85,4 @@ douyin-doubao-geo/
 | 麦豆GEO《三层漏斗+七步法》 | 机制方向正确，但蓝V认证/西瓜分发建议被实测数据推翻 |
 | 麦豆GEO《商品卡GEO》 | 场景词+约束词、中立内容两条印证；个护品类商品卡几乎不出现 |
 
-本仓库只总结实测结论与可复用的方法论，与上述文章无隶属关系。
+本仓库只总结实测结论与可复用的写作方法，与上述文章无隶属关系。
